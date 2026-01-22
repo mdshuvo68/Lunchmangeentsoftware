@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Lunch Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <img src="https://via.placeholder.com/80" alt="Company Logo" id="loginLogo" class="company-logo">
+                <h1>Employee Lunch Management</h1>
+                <p>Please login to continue</p>
+            </div>
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="username"><i class="fas fa-user"></i> Username</label>
+                    <input type="text" id="username" name="username" placeholder="Enter username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password"><i class="fas fa-lock"></i> Password</label>
+                    <div class="password-input">
+                        <input type="password" id="password" name="password" placeholder="Enter password" required>
+                        <button type="button" class="toggle-password" id="togglePassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="userRole"><i class="fas fa-user-tag"></i> Login As</label>
+                    <select id="userRole" name="userRole" required>
+                        <option value="admin">Admin/Accounts</option>
+                        <option value="employee">Employee</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </form>
+            <div class="login-footer">
+                <p>Demo Credentials:</p>
+                <p><strong>Admin:</strong> admin / admin123</p>
+                <p><strong>Employee:</strong> EMP001 / emp123</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="app-container" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <img src="https://via.placeholder.com/50" alt="Logo" id="sidebarLogo" class="logo">
+                <h2 id="companyName">Lunch Manager</h2>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul id="navMenu">
+                    <!-- Admin Menu -->
+                    <li class="nav-item admin-only">
+                        <a href="#" data-page="dashboard" class="nav-link active">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item admin-only">
+                        <a href="#" data-page="employees" class="nav-link">
+                            <i class="fas fa-users"></i>
+                            <span>Employee Management</span>
+                        </a>
+                    </li>
+                    <li class="nav-item admin-only">
+                        <a href="#" data-page="lunchEntry" class="nav-link">
+                            <i class="fas fa-utensils"></i>
+                            <span>Daily Lunch Entry</span>
+                        </a>
+                    </li>
+                    <li class="nav-item admin-only">
+                        <a href="#" data-page="mealRate" class="nav-link">
+                            <i class="fas fa-dollar-sign"></i>
+                            <span>Meal Rate & Expenses</span>
+                        </a>
+                    </li>
+                    <li class="nav-item admin-only">
+                        <a href="#" data-page="reports" class="nav-link">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Monthly Reports</span>
+                        </a>
+                    </li>
+                    <li class="nav-item admin-only">
+                        <a href="#" data-page="charts" class="nav-link">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Analytics</span>
+                        </a>
+                    </li>
+                    <li class="nav-item admin-only">
+                        <a href="#" data-page="settings" class="nav-link">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                    
+                    <!-- Employee Menu -->
+                    <li class="nav-item employee-only" style="display: none;">
+                        <a href="#" data-page="myLunch" class="nav-link active">
+                            <i class="fas fa-receipt"></i>
+                            <span>My Lunch Bill</span>
+                        </a>
+                    </li>
+                    <li class="nav-item employee-only" style="display: none;">
+                        <a href="#" data-page="myHistory" class="nav-link">
+                            <i class="fas fa-history"></i>
+                            <span>My History</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <div class="user-details">
+                        <span id="currentUserName">Admin User</span>
+                        <small id="currentUserRole">Administrator</small>
+                    </div>
+                </div>
+                <button class="btn btn-secondary btn-sm" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="content-header">
+                <div class="header-left">
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 id="pageTitle">Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <button class="theme-toggle" id="themeToggle" title="Toggle Theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="date-display">
+                        <i class="fas fa-calendar"></i>
+                        <span id="currentDate"></span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="content-body" id="contentBody">
+                <!-- Dashboard Page -->
+                <div id="dashboardPage" class="page-content active">
+                    <div class="stats-grid">
+                        <div class="stat-card card-blue">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3 id="totalEmployees">0</h3>
+                                <p>Total Employees</p>
+                            </div>
+                        </div>
+                        <div class="stat-card card-green">
+                            <div class="stat-icon">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3 id="todayLunch">0</h3>
+                                <p>Today's Lunch Count</p>
+                            </div>
+                        </div>
+                        <div class="stat-card card-orange">
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3 id="monthlyLunch">0</h3>
+                                <p>Monthly Lunch Count</p>
+                            </div>
+                        </div>
+                        <div class="stat-card card-purple">
+                            <div class="stat-icon">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3 id="perMealRate">৳0</h3>
+                                <p>Per Meal Rate</p>
+                            </div>
+                        </div>
+                        <div class="stat-card card-red">
+                            <div class="stat-icon">
+                                <i class="fas fa-calculator"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3 id="totalMonthlyCost">৳0</h3>
+                                <p>Total Monthly Cost</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <h3><i class="fas fa-clock"></i> Recent Lunch Entries</h3>
+                            <div class="recent-entries" id="recentEntries">
+                                <p class="empty-state">No recent entries</p>
+                            </div>
+                        </div>
+                        <div class="dashboard-card">
+                            <h3><i class="fas fa-exclamation-triangle"></i> Missed Lunch Today</h3>
+                            <div class="missed-lunch" id="missedLunch">
+                                <p class="empty-state">All employees marked</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Employee Management Page -->
+                <div id="employeesPage" class="page-content">
+                    <div class="page-header">
+                        <h2><i class="fas fa-users"></i> Employee Management</h2>
+                        <button class="btn btn-primary" id="addEmployeeBtn">
+                            <i class="fas fa-plus"></i> Add Employee
+                        </button>
+                    </div>
+                    <div class="table-controls">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="employeeSearch" placeholder="Search employees...">
+                        </div>
+                        <div class="filter-group">
+                            <select id="departmentFilter">
+                                <option value="">All Departments</option>
+                            </select>
+                            <select id="statusFilter">
+                                <option value="">All Status</option>
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table" id="employeeTable">
+                            <thead>
+                                <tr>
+                                    <th>Photo</th>
+                                    <th>Employee ID</th>
+                                    <th>Name</th>
+                                    <th>Department</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="employeeTableBody">
+                                <tr>
+                                    <td colspan="6" class="empty-state">No employees found</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Daily Lunch Entry Page -->
+                <div id="lunchEntryPage" class="page-content">
+                    <div class="page-header">
+                        <h2><i class="fas fa-utensils"></i> Daily Lunch Entry</h2>
+                        <div class="date-picker-group">
+                            <input type="date" id="lunchEntryDate" class="form-control">
+                            <button class="btn btn-primary" id="saveLunchEntry">
+                                <i class="fas fa-save"></i> Save All
+                            </button>
+                        </div>
+                    </div>
+                    <div class="lunch-entry-grid" id="lunchEntryGrid">
+                        <p class="empty-state">Select a date and add employees first</p>
+                    </div>
+                </div>
+
+                <!-- Meal Rate & Expenses Page -->
+                <div id="mealRatePage" class="page-content">
+                    <div class="page-header">
+                        <h2><i class="fas fa-dollar-sign"></i> Meal Rate & Extra Expenses</h2>
+                    </div>
+                    <div class="settings-grid">
+                        <div class="settings-card">
+                            <h3>Meal Rate Configuration</h3>
+                            <form id="mealRateForm">
+                                <div class="form-group">
+                                    <label>Per Meal Rate (৳)</label>
+                                    <input type="number" id="mealRateInput" step="0.01" placeholder="Enter rate">
+                                </div>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i> Update Rate
+                                </button>
+                            </form>
+                        </div>
+                        <div class="settings-card">
+                            <h3>Extra Monthly Expenses</h3>
+                            <form id="extraExpensesForm">
+                                <div class="form-group">
+                                    <label>Rice Cost (৳)</label>
+                                    <input type="number" id="riceCost" step="0.01" placeholder="0.00">
+                                </div>
+                                <div class="form-group">
+                                    <label>Gas Cost (৳)</label>
+                                    <input type="number" id="gasCost" step="0.01" placeholder="0.00">
+                                </div>
+                                <div class="form-group">
+                                    <label>Cook Salary (৳)</label>
+                                    <input type="number" id="cookCost" step="0.01" placeholder="0.00">
+                                </div>
+                                <div class="form-group">
+                                    <label>Guest Meals Cost (৳)</label>
+                                    <input type="number" id="guestCost" step="0.01" placeholder="0.00">
+                                </div>
+                                <div class="form-group">
+                                    <label>Other Expenses (৳)</label>
+                                    <input type="number" id="otherCost" step="0.01" placeholder="0.00">
+                                </div>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i> Save Expenses
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monthly Reports Page -->
+                <div id="reportsPage" class="page-content">
+                    <div class="page-header">
+                        <h2><i class="fas fa-file-alt"></i> Monthly Reports</h2>
+                        <div class="report-controls">
+                            <input type="month" id="reportMonth" class="form-control">
+                            <button class="btn btn-success" id="exportPDF">
+                                <i class="fas fa-file-pdf"></i> PDF
+                            </button>
+                            <button class="btn btn-success" id="exportExcel">
+                                <i class="fas fa-file-excel"></i> Excel
+                            </button>
+                            <button class="btn btn-primary" id="printReport">
+                                <i class="fas fa-print"></i> Print
+                            </button>
+                        </div>
+                    </div>
+                    <div id="reportContent" class="report-container">
+                        <div class="report-header">
+                            <h2 id="reportCompanyName">Company Name</h2>
+                            <p id="reportPeriod">Monthly Lunch Report</p>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table report-table" id="reportTable">
+                                <thead>
+                                    <tr>
+                                        <th>Emp ID</th>
+                                        <th>Name</th>
+                                        <th>Department</th>
+                                        <th>Full Lunch</th>
+                                        <th>Half Lunch</th>
+                                        <th>Total Count</th>
+                                        <th>Amount (৳)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reportTableBody">
+                                    <tr>
+                                        <td colspan="7" class="empty-state">Select month to generate report</td>
+                                    </tr>
+                                </tbody>
+                                <tfoot id="reportTableFoot" style="display: none;">
+                                    <tr>
+                                        <th colspan="6">Grand Total:</th>
+                                        <th id="grandTotal">৳0.00</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics/Charts Page -->
+                <div id="chartsPage" class="page-content">
+                    <div class="page-header">
+                        <h2><i class="fas fa-chart-bar"></i> Analytics & Charts</h2>
+                    </div>
+                    <div class="charts-grid">
+                        <div class="chart-card">
+                            <h3>Monthly Lunch Trend</h3>
+                            <canvas id="lunchTrendChart"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <h3>Department-wise Lunch Distribution</h3>
+                            <canvas id="departmentChart"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <h3>Monthly Cost Breakdown</h3>
+                            <canvas id="costChart"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <h3>Daily Lunch Count (This Month)</h3>
+                            <canvas id="dailyChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Page -->
+                <div id="settingsPage" class="page-content">
+                    <div class="page-header">
+                        <h2><i class="fas fa-cog"></i> System Settings</h2>
+                    </div>
+                    <div class="settings-grid">
+                        <div class="settings-card">
+                            <h3>Company Information</h3>
+                            <form id="companyInfoForm">
+                                <div class="form-group">
+                                    <label>Company Name</label>
+                                    <input type="text" id="settingsCompanyName" placeholder="Enter company name">
+                                </div>
+                                <div class="form-group">
+                                    <label>Company Logo URL</label>
+                                    <input type="text" id="companyLogoUrl" placeholder="Enter logo URL">
+                                </div>
+                                <div class="form-group">
+                                    <label>Currency Symbol</label>
+                                    <input type="text" id="currencySymbol" value="৳" placeholder="৳">
+                                </div>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i> Save Settings
+                                </button>
+                            </form>
+                        </div>
+                        <div class="settings-card">
+                            <h3>System Configuration</h3>
+                            <form id="systemConfigForm">
+                                <div class="form-group">
+                                    <label>Working Days per Week</label>
+                                    <input type="number" id="workingDays" value="6" min="1" max="7">
+                                </div>
+                                <div class="form-group">
+                                    <label>Default Theme</label>
+                                    <select id="defaultTheme">
+                                        <option value="light">Light</option>
+                                        <option value="dark">Dark</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Date Format</label>
+                                    <select id="dateFormat">
+                                        <option value="dd/mm/yyyy">DD/MM/YYYY</option>
+                                        <option value="mm/dd/yyyy">MM/DD/YYYY</option>
+                                        <option value="yyyy-mm-dd">YYYY-MM-DD</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i> Save Configuration
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Employee Self-Login Pages -->
+                <div id="myLunchPage" class="page-content">
+                    <div class="page-header">
+                        <h2><i class="fas fa-receipt"></i> My Lunch Bill</h2>
+                    </div>
+                    <div class="employee-bill-card">
+                        <div class="bill-header">
+                            <h3 id="empBillName">Employee Name</h3>
+                            <p id="empBillId">Employee ID</p>
+                        </div>
+                        <div class="bill-details">
+                            <div class="bill-item">
+                                <span>Current Month Lunch Count:</span>
+                                <strong id="empLunchCount">0</strong>
+                            </div>
+                            <div class="bill-item">
+                                <span>Per Meal Rate:</span>
+                                <strong id="empMealRate">৳0</strong>
+                            </div>
+                            <div class="bill-item total">
+                                <span>Total Bill:</span>
+                                <strong id="empTotalBill">৳0.00</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="myHistoryPage" class="page-content">
+                    <div class="page-header">
+                        <h2><i class="fas fa-history"></i> My Lunch History</h2>
+                        <input type="month" id="empHistoryMonth" class="form-control">
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table" id="empHistoryTable">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="empHistoryTableBody">
+                                <tr>
+                                    <td colspan="2" class="empty-state">No history found</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Employee Modal -->
+    <div id="employeeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle"><i class="fas fa-user-plus"></i> Add Employee</h2>
+                <button class="modal-close" id="closeEmployeeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="employeeForm">
+                    <input type="hidden" id="employeeId">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Employee ID *</label>
+                            <input type="text" id="empId" required placeholder="e.g., EMP001">
+                        </div>
+                        <div class="form-group">
+                            <label>Full Name *</label>
+                            <input type="text" id="empName" required placeholder="Enter full name">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Department *</label>
+                            <input type="text" id="empDepartment" required placeholder="e.g., IT, HR, Sales">
+                        </div>
+                        <div class="form-group">
+                            <label>Status *</label>
+                            <select id="empStatus" required>
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Password (for employee login) *</label>
+                        <input type="password" id="empPassword" required placeholder="Set password">
+                    </div>
+                    <div class="form-group">
+                        <label>Profile Photo URL</label>
+                        <input type="text" id="empPhoto" placeholder="https://example.com/photo.jpg">
+                        <small>Or use: https://via.placeholder.com/150</small>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelEmployeeBtn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Employee
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
